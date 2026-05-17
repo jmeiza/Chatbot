@@ -1,22 +1,19 @@
 import os
-import google.generativeai as genai
+from google import genai
 from dotenv import load_dotenv
 
 # This loads the .env file
 load_dotenv()
 
 # We are configuring the Gemini client with the api key. In other words, connecting the gemini client with my api key
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 
 # Now we intialize the model
-model = genai.GenerativeModel(
-    model_name="gemini-1.5-flash",
-    system_instruction="You are a helpful assistant."
+chat = client.chats.create(
+    model="gemini-2.5-flash",
+    config={"system_instruction":"You are a helpful assistant. Your name is Mr. Boss."}
 )
-
-# Start a chat session. It seems like gemeini manages the chat history
-chat = model.start_chat(history=[])
 
 print("Chatbot ready! Type 'quit' to exit.\n")
 
